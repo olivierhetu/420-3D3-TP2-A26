@@ -1,4 +1,4 @@
-from composant import Composant
+from .composant import Composant
 from abc import ABC
 
 class Feuille(Composant, ABC):

@@ -1,4 +1,4 @@
-from composite import Composite
+from .composite import Composite
 
 
 class Bundle(Composite):

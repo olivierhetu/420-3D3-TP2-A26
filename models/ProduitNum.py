@@ -1,4 +1,4 @@
-from models.feuille import Feuille
+from .feuille import Feuille
 
 
 class ProduitNumerique(Feuille):

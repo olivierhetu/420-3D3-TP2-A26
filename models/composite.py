@@ -1,4 +1,4 @@
-from models.composant import Composant
+from .composant import Composant
 from abc import ABC, abstractmethod
 
 
