@@ -12,6 +12,7 @@ class Catalogue:
         with open(chemin, encoding="utf-8") as f:
             donnees = json.load(f)
 
+        # Création de tous les produits et bundles
         for d in donnees:
             if d["type"] == "produit":
                 produit = ProduitNumerique(
@@ -27,13 +28,12 @@ class Catalogue:
                     id=d["id"],
                     nom=d["nom"],
                     description=d["description"],
-                    prix=d["prix"],
                     nb_ventes=d["nb_ventes"],
                     image_url=d["image_url"],
                     rabais=d.get("rabais", 0.0)
                 )
             self._produits[produit.id] = produit
-
+            
         for d in donnees:
             if d["type"] == "bundle":
                 bundle = self._produits[d["id"]]
@@ -48,16 +48,24 @@ class Catalogue:
 
     def afficher_produits(self, tri: str, affichage: str) -> list[dict]:
         produits = self.tous()
-
-        # Tri
+        
         if tri == "prix":
-            produits = sorted(produits, key=lambda p: p.prix_total())
+            produits = sorted(
+                produits,
+                key=lambda p: p.prix_total()
+            )
         elif tri == "popularite":
-            produits = sorted(produits, key=lambda p: p.nb_ventes, reverse=True)
+            produits = sorted(
+                produits,
+                key=lambda p: p.nb_ventes,
+                reverse=True
+            )
         elif tri == "nom":
-            produits = sorted(produits, key=lambda p: p.nom.lower())
-
-        # Affichage
+            produits = sorted(
+                produits,
+                key=lambda p: p.nom.lower()
+            )
+            
         resultat = []
         for p in produits:
             if affichage == "compact":
